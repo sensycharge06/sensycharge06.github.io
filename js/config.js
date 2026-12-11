@@ -1,8 +1,8 @@
 // 설정값과 임시값을 한곳에 모은 파일 (docs/spec.md 4장)
 // 확정 문구·주소가 나오면 이 파일만 고친다.
 
-// [임시] 연결 버튼 주소
-export const APP_URL = '#';
+// 연결 버튼 주소 (SENSYCHARGE 인스타그램)
+export const APP_URL = 'https://www.instagram.com/sensycharge06/';
 
 // 몇 번째 누름에 연결 영역을 보여 줄지 (지금 보고 있는 모드의 횟수 기준)
 // 바꾸면 COPY.ctaStatus 속 숫자도 함께 바꾼다.
