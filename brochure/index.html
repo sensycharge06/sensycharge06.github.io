@@ -553,14 +553,14 @@ nav.top .links a:hover{color:var(--text)}
               <p id="rp"></p>
               <div class="delta"><span>회복 배터리</span><b id="rd">+1%</b></div>
               <button type="button" class="bigbtn" id="rback" style="margin-top:16px">다른 미션 해보기</button>
-              <button type="button" class="ghost" id="rreset">처음부터 다시</button>
+              <button type="button" class="ghost" id="rreset" data-service-link>서비스 체험하러 가기 <span aria-hidden="true">↗</span></button>
             </div>
           </div>
           <div class="conf" id="conf"></div>
           <div class="toast" id="toast"></div>
         </div>
       </div>
-      <button type="button" class="golink">서비스 체험하러 가기 <span aria-hidden="true">↗</span></button>
+      <button type="button" class="golink" data-service-link>서비스 체험하러 가기 <span aria-hidden="true">↗</span></button>
     </div>
   </div>
   <div class="journey">
@@ -950,7 +950,9 @@ footer ol{padding-left:18px;margin:10px 0 0;line-height:1.8}
       if(!neg&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const cf=$('conf');cf.innerHTML='';const cols=['#C7B49B','#89765D','#76D76D','#F6C94C','#E0D5C5'];for(let i=0;i<26;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%5];p.style.animationDelay=(Math.random()*.4)+'s';cf.appendChild(p);}setTimeout(()=>cf.innerHTML='',2200);}
     });
     $('rback').addEventListener('click',()=>{renderList();show('v-home');step(1);});
-    $('rreset').addEventListener('click',()=>{st.bat=60;st.dur=null;document.querySelectorAll('.tired button').forEach(x=>x.disabled=false);st.picks={};st.done.clear();document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));renderList();paint();show('v-home');step(0);});
+    // 서비스 링크가 생기면 SERVICE_URL에 주소만 넣으면 두 버튼 모두 새 탭으로 연결됨
+    const SERVICE_URL='';
+    document.querySelectorAll('[data-service-link]').forEach(b=>b.addEventListener('click',()=>{if(SERVICE_URL)window.open(SERVICE_URL,'_blank','noopener');}));
     paint();
   }
   }
