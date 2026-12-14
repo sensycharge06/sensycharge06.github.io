@@ -488,25 +488,6 @@ nav.top .links a:hover{color:var(--text)}
   .tbar span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9px;font-weight:700;color:var(--muted)}
   .tbar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
   .tbar .on{color:#494238}
-  .res .rp2{font-size:11px;color:var(--muted);margin:10px 0 0}
-  .res .bigbtn{margin-top:18px}
-  .delta{background:#F0EAE0;border-color:#E3DDD5}
-  #dx{position:absolute;right:14px;top:8px}
-  #v-diary{padding-top:38px}
-  .dk2{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.04em}
-  .dh{font-size:18px;font-weight:800;margin:4px 0 6px;letter-spacing:-.02em}
-  .dsub{font-size:10.5px;color:var(--muted);margin:0 0 12px}
-  .dmis{background:#F0EAE0;border:1px solid #E3DDD5;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
-  .dmis span{font-size:9.5px;font-weight:700;color:var(--muted)}
-  .dmis b{font-size:12.5px;color:#6B6155}
-  .dlbl{font-size:12px;font-weight:800;margin:14px 0 7px;display:flex;align-items:center;gap:6px}
-  .dinfo{display:inline-grid;place-items:center;width:14px;height:14px;border:1.2px solid #494238;border-radius:50%;font-size:9px;font-weight:700}
-  .dphoto{font:inherit;width:100%;height:96px;border:none;border-radius:14px;background:#E3DDD5;color:#6B6155;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;flex:none}
-  .dphoto svg{width:22px;height:22px;fill:none;stroke:#6B6155;stroke-width:1.6;stroke-linejoin:round}
-  #dtext{font:inherit;font-size:12px;width:100%;min-height:96px;border:1px solid #E3DDD5;border-radius:14px;padding:12px;resize:none;color:var(--text);background:#fff;flex:none}
-  #dtext:focus{outline:2px solid #C7B49B;outline-offset:1px}
-  .dcnt{text-align:right;font-size:10px;color:var(--muted);margin:5px 0 12px}
-  #v-diary .bigbtn{margin-top:0;flex:none}
   .golink{font:inherit;font-size:16px;font-weight:800;border:none;border-radius:999px;padding:15px 34px;background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 14px 30px -16px rgba(110,93,70,.8);transition:transform .2s}
   .golink:hover{transform:translateY(-2px)}
   .golink small{display:block;font-size:11px;font-weight:600;opacity:.8;margin-top:2px}
@@ -524,7 +505,6 @@ nav.top .links a:hover{color:var(--text)}
         <li>타이머와 함께 미션 하기</li>
         <li>지금 기분 고르기</li>
         <li>배터리가 얼마나 찼는지 확인</li>
-        <li>감각 일기 남기기</li>
       </ol>
       
     </div>
@@ -572,29 +552,15 @@ nav.top .links a:hover{color:var(--text)}
               <h4 id="rh">잘했어요!</h4>
               <p id="rp"></p>
               <div class="delta"><span>회복 배터리</span><b id="rd">+1%</b></div>
-              <p class="rp2" id="rp2"></p>
-              <button type="button" class="bigbtn" id="rwrite">기록하기</button>
-              <button type="button" class="ghost" id="rlater">나중에 기록하기</button>
+              <button type="button" class="bigbtn" id="rback" style="margin-top:16px">다른 미션 해보기</button>
+              <button type="button" class="ghost" id="rreset">처음부터 다시</button>
             </div>
-          </div>
-          <div class="view" id="v-diary">
-            <button type="button" class="x" id="dx" aria-label="닫기">✕</button>
-            <div class="dk2">오늘의 감각 기록</div>
-            <div class="dh">지금의 감각을 남겨볼까요?</div>
-            <p class="dsub">길게 쓰지 않아도 괜찮아요. 지금 떠오르는 느낌을 편하게 적어보세요.</p>
-            <div class="dmis"><span id="dms">시각 · 3분</span><b id="dmt"></b></div>
-            <div class="dlbl">사진(선택) <span class="dinfo" aria-hidden="true">i</span></div>
-            <button type="button" class="dphoto" id="dphoto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>사진 찍기 또는 첨부하기</button>
-            <div class="dlbl">감각 일기</div>
-            <textarea id="dtext" maxlength="500" placeholder="지금 떠오르는 느낌을 적어보세요."></textarea>
-            <div class="dcnt"><span id="dcnt">0</span>/500</div>
-            <button type="button" class="bigbtn" id="dsave" disabled>일기 저장하기</button>
           </div>
           <div class="conf" id="conf"></div>
           <div class="toast" id="toast"></div>
         </div>
       </div>
-      <button type="button" class="golink">서비스 써보러 가기 <span aria-hidden="true">↗</span></button>
+      <button type="button" class="golink">서비스 체험하러 가기 <span aria-hidden="true">↗</span></button>
     </div>
   </div>
   <div class="journey">
@@ -978,18 +944,13 @@ footer ol{padding-left:18px;margin:10px 0 0;line-height:1.8}
       $('rbadge').innerHTML=neg?'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#89765D" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>':'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#89765D" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>';
       $('rk').textContent=neg?'오늘의 1분 기록':'오늘의 작은 성공';
       $('rh').textContent=neg?'고마워요!':'잘했어요!';
-      $('rp').textContent=`바쁜 하루 속에서도 나를 위한 ${({1:'1분',3:'3분',10:'10분',30:'30분'})[st.cur.dur]}을 만들어냈어요.`;$('rp2').textContent=neg?'오늘은 이 감각이 잘 맞지 않았나 봐요. 다음엔 다른 감각으로 찾아봐요':'이 작은 충전이 오늘을 조금 더 가볍게 해줄 거예요.';
+      $('rp').textContent=`바쁜 하루 속에서도 나를 위한 ${({1:'1분',3:'3분',10:'10분',30:'30분'})[st.cur.dur]}을 만들어냈어요. `+(neg?'오늘은 이 감각이 잘 맞지 않았나 봐요.':'이 작은 충전이 오늘을 조금 더 가볍게 해줄 거예요.');
       $('rd').textContent=(v>0?'+':'')+v+'%';
       show('v-res');step(4);paint();
       if(!neg&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const cf=$('conf');cf.innerHTML='';const cols=['#C7B49B','#89765D','#76D76D','#F6C94C','#E0D5C5'];for(let i=0;i<26;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%5];p.style.animationDelay=(Math.random()*.4)+'s';cf.appendChild(p);}setTimeout(()=>cf.innerHTML='',2200);}
     });
-    const goHome=()=>{renderList();show('v-home');$('v-home').scrollTop=0;step(1);};
-    $('rwrite').addEventListener('click',()=>{$('dms').textContent=st.cur.s+' · '+({1:'1분',3:'3분',10:'10분',30:'30분+'})[st.cur.dur];$('dmt').textContent=st.cur.m[0];$('dtext').value='';$('dcnt').textContent='0';$('dsave').disabled=true;show('v-diary');step(5);});
-    $('rlater').addEventListener('click',()=>{goHome();toast('편한 시간에 다시 작성해요');});
-    $('dtext').addEventListener('input',e=>{const n=e.target.value.length;$('dcnt').textContent=n;$('dsave').disabled=!e.target.value.trim();});
-    $('dphoto').addEventListener('click',()=>toast('체험에서는 사진 첨부를 지원하지 않아요'));
-    $('dx').addEventListener('click',()=>{goHome();});
-    $('dsave').addEventListener('click',()=>{goHome();toast('감각 일기를 저장했어요');});
+    $('rback').addEventListener('click',()=>{renderList();show('v-home');step(1);});
+    $('rreset').addEventListener('click',()=>{st.bat=60;st.dur=null;document.querySelectorAll('.tired button').forEach(x=>x.disabled=false);st.picks={};st.done.clear();document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));renderList();paint();show('v-home');step(0);});
     paint();
   }
   }
