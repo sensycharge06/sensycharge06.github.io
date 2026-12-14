@@ -386,6 +386,8 @@ nav.top .links a:hover{color:var(--text)}
   .demo ol li{counter-increment:s;display:flex;gap:12px;align-items:center;font-size:15px}
   .demo ol li:before{content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:12px;font-weight:800;color:var(--acc-d);flex:none}
   .demo ol li.on:before{background:var(--accent);border-color:var(--accent);color:#fff}
+  .demo ol li.sub{counter-increment:none;font-size:12px;color:var(--muted);padding-left:38px;margin-top:-6px}
+  .demo ol li.sub:before{content:none}
   .demo .note{font-size:12px;color:var(--muted);margin-top:18px}
   .tryside{display:flex;flex-direction:column;align-items:center;gap:16px}
   .phone{width:320px;height:660px;border-radius:44px;background:#fff;padding:10px;box-shadow:0 30px 60px -30px rgba(73,66,56,.55);border:1px solid var(--line)}
@@ -452,8 +454,40 @@ nav.top .links a:hover{color:var(--text)}
   .conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
   .conf i{position:absolute;top:-10px;width:7px;height:10px;border-radius:2px;animation:fall 1.6s ease-in forwards}
   @keyframes fall{to{transform:translateY(700px) rotate(540deg);opacity:.2}}
-  .toast{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#494238;color:#fff;font-size:11px;font-weight:700;padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .3s;white-space:nowrap;pointer-events:none}
+  .toast{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);background:#494238;color:#fff;font-size:11px;font-weight:700;padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .3s;white-space:nowrap;pointer-events:none}
   .toast.show{opacity:1}
+  .hrow{display:flex;justify-content:space-between;align-items:flex-start}
+  .hrow .hi2{font-size:18px;margin-bottom:12px}
+  .gear{width:20px;height:20px;margin-top:14px}
+  .bcard{padding:16px 16px 16px 18px;border-radius:20px}
+  .bcard .bp{font-size:38px}
+  .bcard .bp small{font-size:18px;color:#8BDB6B}
+  .qm{display:inline-grid;place-items:center;width:14px;height:14px;border:1px solid rgba(255,255,255,.6);border-radius:50%;font-size:9px;margin-left:3px}
+  .bcell{width:46px;height:72px;border-color:#E9E1D3}
+  .bcell:before{background:#B8A890}
+  .lsub{font-size:10px;color:var(--muted);margin:-4px 0 8px}
+  .tired button{display:flex;align-items:center;justify-content:center;gap:6px;border-color:#D9CBB6;border-radius:12px;padding:11px 4px}
+  .tired button svg{width:16px;height:10px;color:#89765D}
+  .tired button:disabled{opacity:.45;cursor:default}
+  .lsm{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.06em;margin-top:16px}
+  .lbig{font-size:17px;font-weight:800;margin:2px 0 10px}
+  .tabs{grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:12px}
+  .tabs button{padding:8px 2px;border:1.5px solid transparent;border-radius:9px}
+  .tabs button.on{background:#E0D5C5;border-color:#494238;color:#494238}
+  .mlist{grid-template-columns:1fr 1fr;gap:6px}
+  .mc2{flex-direction:row;align-items:center;gap:7px;padding:9px 8px;border-radius:12px;min-height:84px}
+  .mc2 .tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .mc2 .ib{width:34px;height:34px;border-radius:9px;background:#EDE7DE;display:grid;place-items:center;flex:none}
+  .mc2 img{width:28px;height:28px}
+  .mc2 .ms{font-size:9px}
+  .mc2 .mt{font-size:11px;font-weight:800;line-height:1.35;word-break:keep-all}
+  .mc2 .md{font-size:9px;color:var(--muted);font-weight:700;margin-top:2px}
+  .mc2.done .mt:after{content:none}
+  .mc2.done .md:after{content:" · 오늘 완료";color:var(--acc-d)}
+  .tbar{position:sticky;bottom:-14px;margin:12px -18px -14px;padding:8px 6px 12px;background:#fff;border-top:1px solid var(--line);border-radius:18px 18px 0 0;display:grid;grid-template-columns:repeat(4,1fr);margin-top:auto}
+  .tbar span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9px;font-weight:700;color:var(--muted)}
+  .tbar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+  .tbar .on{color:#494238}
   .golink{font:inherit;font-size:16px;font-weight:800;border:none;border-radius:999px;padding:15px 34px;background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 14px 30px -16px rgba(110,93,70,.8);transition:transform .2s}
   .golink:hover{transform:translateY(-2px)}
   .golink small{display:block;font-size:11px;font-weight:600;opacity:.8;margin-top:2px}
@@ -467,26 +501,29 @@ nav.top .links a:hover{color:var(--text)}
       <ol id="dsteps">
         <li class="on">배터리 확인 · 지친 정도 고르기</li>
         <li>시간을 고르고 감각 미션 하나 선택</li>
+        <li class="sub">체험용이라 타이머는 10초로 줄였고, 기록은 저장되지 않는다.</li>
         <li>타이머와 함께 미션 하기</li>
         <li>지금 기분 고르기</li>
         <li>배터리가 얼마나 찼는지 확인</li>
       </ol>
-      <p class="note">체험용이라 타이머는 10초로 줄였고, 기록은 저장되지 않는다.</p>
+      
     </div>
     <div class="tryside">
       <div class="phone" aria-label="센시차지 미니 프로토타입">
         <div class="scr" id="scr">
           <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
           <div class="view show" id="v-home">
-            <div class="hi1" id="hdate">TUE, MAY 20</div>
-            <div class="hi2">안녕하세요!</div>
-            <div class="bcard"><div><div class="bl">오늘의 회복 배터리</div><div class="bp"><span id="bpct">60</span><small>%</small></div><div class="bm" id="bmsg">잘 유지하고 있어요!</div></div><div class="bcell"><i id="bfill"></i></div></div>
+            <div class="hrow"><div><div class="hi1" id="hdate">TUE, MAY 20</div><div class="hi2">안녕하세요</div></div><svg class="gear" viewBox="0 0 24 24" fill="none" stroke="#494238" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div>
+            <div class="bcard"><div><div class="bl">오늘의 회복 배터리 <span class="qm">?</span></div><div class="bp"><span id="bpct">60</span><small id="bsign">%</small></div><div class="bm" id="bmsg">잘 유지하고 있어요!</div></div><div class="bcell"><i id="bfill"></i></div></div>
             <div class="lbl">지금 컨디션이 달라졌나요?</div>
-            <div class="tired"><button type="button" data-t="-5">조금 지쳤어요 −5</button><button type="button" data-t="-10">많이 지쳤어요 −10</button></div>
-            <div class="lbl">얼마나 시간이 있나요?</div>
-            <div class="tabs" role="tablist"><button type="button" data-d="1">1분</button><button type="button" data-d="3">3분</button></div>
+            <div class="lsub">컨디션 체크 버튼은 30분에 한 번만 누를 수 있어요.</div>
+            <div class="tired"><button type="button" data-t="-5"><svg viewBox="0 0 22 12" aria-hidden="true"><rect x="1" y="1" width="17" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="3" width="5" height="6" rx="1" fill="currentColor"/><rect x="19" y="4" width="2" height="4" rx="1" fill="currentColor"/></svg>조금 지쳤어요</button><button type="button" data-t="-10"><svg viewBox="0 0 22 12" aria-hidden="true"><rect x="1" y="1" width="17" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="19" y="4" width="2" height="4" rx="1" fill="currentColor"/></svg>많이 지쳤어요</button></div>
+            <div class="lsm">지금 바로</div>
+            <div class="lbig">얼마나 시간이 있나요?</div>
+            <div class="tabs" role="tablist"><button type="button" data-d="1">1분</button><button type="button" data-d="3">3분</button><button type="button" data-d="10">10분</button><button type="button" data-d="30">30분+</button></div>
             <div class="mlist" id="mlist"></div>
             <div class="hint" id="mhint">시간을 고르면 감각마다 미션이 하나씩 나와요</div>
+            <nav class="tbar" aria-hidden="true"><span class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>홈</span><span><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>흘려보내기</span><span><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>아카이브</span><span><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>기록</span></nav>
           </div>
           <div class="view" id="v-mission">
             <div class="sheet">
@@ -526,7 +563,7 @@ nav.top .links a:hover{color:var(--text)}
           <div class="toast" id="toast"></div>
         </div>
       </div>
-      <button type="button" class="golink">서비스 써보러 가기<small>공개 링크 준비 중</small></button>
+      <button type="button" class="golink">서비스 써보러 가기 <span aria-hidden="true">↗</span></button>
     </div>
   </div>
   <div class="journey">
@@ -611,20 +648,73 @@ nav.top .links a:hover{color:var(--text)}
 @media(max-width:900px){.cal{grid-template-columns:1fr 1fr}.facts,.judge{grid-template-columns:1fr}.judge>div{border-radius:16px!important;margin-bottom:6px}}
 </style>
 <section id="ut"><div class="wrap">
-  <div class="card rv">
-    <span class="eyebrow"><b>1차 UT</b>12.21 – 12.24</span>
+<style>
+.utnav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.utnav .hint{font-size:13px;color:var(--muted);margin-right:6px}
+.utnav .ar{color:var(--key);font-size:14px}
+.utnav button{font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px 0 6px;border-radius:999px;border:1.5px solid var(--key);background:var(--card);color:var(--text);font-size:14px;font-weight:700;transition:background .2s,color .2s}
+.utnav button i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sub1);color:var(--acc-d);font-size:12px;font-weight:800}
+.utnav button:hover{background:var(--sub1)}
+.utnav button[aria-selected="true"]{background:var(--dark);border-color:var(--dark);color:#fff}
+.utnav button[aria-selected="true"] i{background:var(--key);color:var(--dark)}
+.utnav button:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+.utp[hidden]{display:none}
+.utp{animation:utin .35s ease}
+@keyframes utin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.chk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.chk>div{border:1px dashed var(--key);border-radius:16px;padding:14px 16px;font-size:14px;font-weight:700;display:flex;gap:10px;align-items:center}
+.chk>div:before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;flex:none}
+.sub-h{font-size:13px;font-weight:800;color:var(--acc-d);margin:22px 0 0}
+.chips5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+.chips5>div{background:var(--bg);border-radius:18px;padding:18px 16px}
+.chips5 .k{font-size:12px;color:var(--muted);font-weight:700}
+.chips5 .v{font-size:19px;font-weight:800;margin-top:4px}
+.band{display:flex;align-items:center;gap:14px;margin-top:16px;padding:18px 20px;border-radius:18px;background:var(--dark);color:#F2EBDF;font-size:14px}
+.band b{font-size:16px;white-space:nowrap}
+.band span{opacity:.8}
+.mix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
+.mix>div{padding:18px 20px;font-size:13px}
+.mix>div b{display:block;font-size:16px;margin-bottom:2px}
+.mix>div:nth-child(1){background:var(--sub1);border-radius:18px 0 0 18px}
+.mix>div:nth-child(2){background:var(--sub2)}
+.mix>div:nth-child(3){background:var(--dark);color:#F2EBDF;border-radius:0 18px 18px 0}
+@media(max-width:900px){.utnav .ar,.utnav .hint{display:none}.utnav{display:grid;grid-template-columns:1fr 1fr}.utnav button{justify-content:flex-start}.chk,.chips5{grid-template-columns:1fr 1fr}.mix{grid-template-columns:1fr}.mix>div{border-radius:16px!important;margin-bottom:6px}.band{flex-direction:column;align-items:flex-start;gap:4px}}
+</style>
+  <div class="utnav" role="tablist" aria-label="1차 UT 단계">
+    <span class="hint">단계를 눌러 보세요</span>
+    <button type="button" role="tab" id="utt1" aria-controls="utp1" aria-selected="false" tabindex="-1"><i>01</i>모집</button><span class="ar" aria-hidden="true">›</span>
+    <button type="button" role="tab" id="utt2" aria-controls="utp2" aria-selected="true"><i>02</i>사용</button><span class="ar" aria-hidden="true">›</span>
+    <button type="button" role="tab" id="utt3" aria-controls="utp3" aria-selected="false" tabindex="-1"><i>03</i>종료 설문</button><span class="ar" aria-hidden="true">›</span>
+    <button type="button" role="tab" id="utt4" aria-controls="utp4" aria-selected="false" tabindex="-1"><i>04</i>인터뷰</button>
+  </div>
+
+  <div class="card utp" role="tabpanel" id="utp1" aria-labelledby="utt1" hidden>
+    <span class="eyebrow"><b>STEP 01 · 모집</b>~ 12.18</span>
+    <h3 style="font-size:24px;margin-top:14px">모집 설문으로 참여자 선정</h3>
+    <p class="cap">신청서로 대상에 맞는 사람을 고르고, 12/18에 결과를 안내한다.</p>
+    <div class="facts">
+      <div><div class="k">대상</div><div class="v">2030 직장인</div><p>현재 재직 중인 만 20~39세, 스트레스·피로를 겪는 사람</p></div>
+      <div><div class="k">선정 인원</div><div class="v">10~15명</div><p>신청서 응답으로 선별</p></div>
+      <div><div class="k">배포 채널</div><div class="v">지인 모집</div><p>1차 UT 공통 초대 링크로 유입 구분</p></div>
+    </div>
+    <div class="sub-h">신청서로 확인하는 것</div>
+    <div class="chk">
+      <div>참여 조건 · 근무 중 휴대폰 사용 가능 여부</div>
+      <div>근무 환경</div>
+      <div>평소 휴식 경험</div>
+    </div>
+    <div class="band"><b>12/18(금)</b><span>선정 결과 안내 → 12/21 사용 시작</span></div>
+  </div>
+
+  <div class="card utp" role="tabpanel" id="utp2" aria-labelledby="utt2">
+    <span class="eyebrow"><b>STEP 02 · 사용</b>12.21 – 12.24</span>
     <h3 style="font-size:24px;margin-top:14px">실제 업무와 일상에서 4일간 자유 사용</h3>
     <p class="cap">사용 순서·미션 선택에 개입하지 않고 리마인드도 보내지 않는다.</p>
     <div class="cal">
-      <div class="day rv d1"><div class="dt">12월 21일 · 월</div><div class="dn">DAY 1</div><span class="ev a">첫 로그인 안내</span><div class="rail fill" style="--w:100%"></div></div>
-      <div class="day rv d2"><div class="dt">12월 22일 · 화</div><div class="dn">DAY 2</div><span class="ev a">첫 미션 완료 마감</span><div class="rail fill" style="--w:100%"></div></div>
-      <div class="day rv d3"><div class="dt">12월 23일 · 수</div><div class="dn">DAY 3</div><span class="ev b">자유 사용</span><div class="rail fill" style="--w:100%"></div></div>
-      <div class="day rv d4"><div class="dt">12월 24일 · 목</div><div class="dn">DAY 4</div><span class="ev b">종료 설문 → 인터뷰 5명+</span><div class="rail fill" style="--w:100%"></div></div>
-    </div>
-    <div class="facts">
-      <div><div class="k">대상</div><div class="v">2030 직장인</div><p>스트레스·피로를 겪는 사람을 신청서로 선별, 근무 중 휴대폰 사용 가능 여부 확인</p></div>
-      <div><div class="k">배포 채널</div><div class="v">지인 모집</div><p>1차 UT 공통 초대 링크로 유입 구분</p></div>
-      <div><div class="k">데이터</div><div class="v">로그 · 설문 · 인터뷰</div><p>행동 로그와 종료 설문, 심층 인터뷰를 함께 해석</p></div>
+      <div class="day"><div class="dt">12월 21일 · 월</div><div class="dn">DAY 1</div><span class="ev a">첫 로그인 안내</span><div class="rail fill in" style="--w:100%"></div></div>
+      <div class="day"><div class="dt">12월 22일 · 화</div><div class="dn">DAY 2</div><span class="ev a">첫 미션 완료 마감</span><div class="rail fill in" style="--w:100%"></div></div>
+      <div class="day"><div class="dt">12월 23일 · 수</div><div class="dn">DAY 3</div><span class="ev b">자유 사용</span><div class="rail fill in" style="--w:100%"></div></div>
+      <div class="day"><div class="dt">12월 24일 · 목</div><div class="dn">DAY 4</div><span class="ev b">사용 마지막 날</span><div class="rail fill in" style="--w:100%"></div></div>
     </div>
     <div class="judge">
       <div><b>① UT 링크로 유입</b>12/22까지 첫 로그인</div>
@@ -632,6 +722,37 @@ nav.top .links a:hover{color:var(--text)}
       <div><b>③ 성공 = 40% 이상</b>평일 3일 이상 완료 & 완료 미션의 50% 이상 긍정</div>
     </div>
     <p class="src">지인 모집이라 수치가 실제보다 높게 나올 수 있어, 비율과 함께 인원수를 기록하고 방향 판단에만 쓴다.</p>
+  </div>
+
+  <div class="card utp" role="tabpanel" id="utp3" aria-labelledby="utt3" hidden>
+    <span class="eyebrow"><b>STEP 03 · 종료 설문</b>12.25 – 12.27</span>
+    <h3 style="font-size:24px;margin-top:14px">사용 경험 확인</h3>
+    <p class="cap">4일 사용이 끝난 뒤, 다섯 가지 영역을 설문으로 묻는다.</p>
+    <div class="chips5">
+      <div><div class="k">01</div><div class="v">편의성</div></div>
+      <div><div class="k">02</div><div class="v">회복 체감</div></div>
+      <div><div class="k">03</div><div class="v">자기이해</div></div>
+      <div><div class="k">04</div><div class="v">재사용 의향</div></div>
+      <div><div class="k">05</div><div class="v">이탈 이유</div></div>
+    </div>
+    <div class="band"><b>설문 응답</b><span>STEP 02의 행동 로그와 함께 해석한다.</span></div>
+  </div>
+
+  <div class="card utp" role="tabpanel" id="utp4" aria-labelledby="utt4" hidden>
+    <span class="eyebrow"><b>STEP 04 · 인터뷰</b>12.28 – 12.31</span>
+    <h3 style="font-size:24px;margin-top:14px">1차 심층 인터뷰</h3>
+    <p class="cap">행동의 이유와 회복 방식 발견 여부를 심층 확인한다.</p>
+    <div class="facts">
+      <div><div class="k">대상</div><div class="v">5명 이상</div><p>희망자 중에서 진행</p></div>
+      <div><div class="k">시간</div><div class="v">약 30분</div><p>1인 기준</p></div>
+      <div><div class="k">확인</div><div class="v">이유 · 발견</div><p>행동의 이유, 회복 방식 발견 여부</p></div>
+    </div>
+    <div class="sub-h">세 가지 데이터를 함께 해석</div>
+    <div class="mix">
+      <div><b>로그</b>STEP 02 · 무엇을 했나</div>
+      <div><b>설문</b>STEP 03 · 어떻게 느꼈나</div>
+      <div><b>인터뷰</b>STEP 04 · 왜 그랬나</div>
+    </div>
   </div>
 </div></section>
 
@@ -774,9 +895,22 @@ footer ol{padding-left:18px;margin:10px 0 0;line-height:1.8}
     '청각':[['가장 먼 소리 찾기','눈을 감고 지금 들리는 소리 중 가장 멀리서 나는 소리를 찾아요.'],['소리를 층층이 들어보기','가까운 소리부터 먼 소리까지 하나씩 나눠서 들어봐요.'],['가장 작은 소리 찾기','지금 들리는 소리 중 가장 작은 소리를 찾아 귀를 기울여요.']],
     '촉각':[['손바닥 온기 느끼기','두 손바닥을 맞대고 비벼 손바닥에 모이는 온기를 느껴요.'],['질감 세 가지 비교하기','주변의 물건 세 가지를 만지며 질감이 어떻게 다른지 비교해요.'],['무게 느끼기','손바닥에 물건 하나를 올려 그 무게를 천천히 느껴요.']],
     '후각':[['냄새 세 가지 찾기','지금 있는 곳에서 맡을 수 있는 냄새 세 가지를 찾아요.'],['향에 이름 붙이기','맡은 향 하나를 골라 떠오르는 이름을 붙여봐요.'],['종이 냄새 맡기','책이나 노트를 펼쳐 종이에서 나는 냄새를 맡아요.']],
-    '미각':[['한 입 오래 음미하기','한 입을 바로 삼키지 않고 오래 머금으며 맛을 느껴요.'],['첫 맛과 끝 맛 발견하기','한 입 먹을 때 처음 느껴지는 맛과 마지막 맛을 비교해요.'],['식감 집중하기','씹을 때 느껴지는 바삭함, 부드러움 같은 식감에 집중해요.']]}};
+    '미각':[['한 입 오래 음미하기','한 입을 바로 삼키지 않고 오래 머금으며 맛을 느껴요.'],['첫 맛과 끝 맛 발견하기','한 입 먹을 때 처음 느껴지는 맛과 마지막 맛을 비교해요.'],['식감 집중하기','씹을 때 느껴지는 바삭함, 부드러움 같은 식감에 집중해요.']]},
+   10:{
+    '시각':[['빛이 드는 쪽으로 걷기','햇빛이 들어오는 쪽을 따라 천천히 걸으며 밝아지는 풍경을 봐요.'],['마음이 편해지는 색의 사진이나 그림을 화면에 띄워 두고 바라보기','마음이 편해지는 색의 사진이나 그림을 띄워 두고 바라봐요.']],
+    '청각':[['고요한 음악 한 곡 듣기','조용한 음악 한 곡을 골라 끝까지 들어요.'],['가사 없는 피아노 연주곡 듣기','가사 없는 피아노 연주곡을 틀고 선율에만 귀를 기울여요.']],
+    '촉각':[['목과 어깨 천천히 풀기','목과 어깨를 천천히 돌리고 늘이며 몸의 감각을 느껴요.'],['따뜻한 머그컵을 두 손으로 감싸고 온기 느끼기','따뜻한 머그컵을 두 손으로 감싸고 손바닥의 온기를 느껴요.']],
+    '후각':[['향과 기억 머물기','좋아하는 향을 맡으며 그 향과 함께 떠오르는 기억에 머물러요.'],['직접 커피 내리면서 커피 향 맡기','커피를 직접 내리며 퍼지는 커피 향을 맡아요.']],
+    '미각':[['따뜻한 차 한 잔 마시기','따뜻한 차 한 잔을 천천히 마시며 맛과 온기를 느껴요.'],['좋아하는 간식 하나 꺼내 먹기','좋아하는 간식 하나를 꺼내 천천히 맛을 느끼며 먹어요.']]},
+   30:{
+    '시각':[['빛을 따라 느긋하게 걷기','빛이 드는 길을 따라 서두르지 않고 걸으며 풍경을 바라봐요.'],['구름이 흘러가는 모습 지켜보기','하늘을 올려다보며 구름이 흘러가는 모습을 지켜봐요.']],
+    '청각':[['온전히 음악에 머물기','좋아하는 음악을 틀고 다른 일은 잠시 멈춘 채 음악에만 머물러요.'],['좋아하는 노래 따라 부르기','좋아하는 노래를 틀고 소리 내어 따라 불러요.']],
+    '촉각':[['따뜻한 물로 몸 이완하기','따뜻한 물로 씻거나 몸을 담그며 몸에 닿는 온기를 느껴요.'],['담요를 덮고 피부에 닿는 포근한 감촉 느끼며 쉬기','담요를 덮고 피부에 닿는 포근한 감촉을 느끼며 쉬어요.']],
+    '후각':[['향기로운 공간 만들기','좋아하는 향을 공간에 채우고 그 향 속에 머물러요.'],['저녁을 요리하며 익어 가는 냄새 맡기','저녁을 요리하며 재료가 익어 가는 냄새를 맡아요.']],
+    '미각':[['따뜻한 한 끼에 집중하기','따뜻한 한 끼를 먹으며 맛과 온기에 집중해요.'],['디저트 하나를 골라 한 입씩 천천히 즐기기','디저트 하나를 골라 한 입씩 천천히 맛을 느껴요.']]},
+  };
   const SENSE=['시각','청각','촉각','후각','미각'], CH={'시각':'하루','청각':'라온','촉각':'톤','후각':'피오','미각':'냠'};
-  const SC={1:[-2,-1,0,1,2],3:[-3,-1,0,1,3]};
+  const SC={1:[-2,-1,0,1,2],3:[-3,-1,0,1,3],10:[-5,-3,0,3,5],30:[-10,-5,0,5,10]};
   const MOOD=['더 나빠요','덜 나빠요','그대로예요','나아졌어요','충전됐어요'];
   const FACE=['<circle cx="12" cy="12" r="9"/><path d="M8 16c1.2-1.4 2.5-2 4-2s2.8.6 4 2M8.5 9.5l2 1M15.5 9.5l-2 1"/>','<circle cx="12" cy="12" r="9"/><path d="M9 16c.9-.7 1.9-1 3-1s2.1.3 3 1M9 10h.01M15 10h.01"/>','<circle cx="12" cy="12" r="9"/><path d="M9 15h6M9 10h.01M15 10h.01"/>','<circle cx="12" cy="12" r="9"/><path d="M8.5 14c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2M9 10h.01M15 10h.01"/>','<circle cx="12" cy="12" r="9"/><path d="M7.5 13.5h9c-.5 2.5-2.3 4-4.5 4s-4-1.5-4.5-4zM8.5 9.5c.5-.7 1.5-.7 2 0M13.5 9.5c.5-.7 1.5-.7 2 0"/>'];
   const $=id=>document.getElementById(id);
@@ -785,18 +919,18 @@ footer ol{padding-left:18px;margin:10px 0 0;line-height:1.8}
     const st={bat:60,dur:null,picks:{},done:new Set(),cur:null,mood:null,timer:null,left:10,run:false};
     const d=new Date(); $('hdate').textContent=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}).toUpperCase().replace(/,/g,',');
     const band=b=>b>=60?['linear-gradient(0deg,#30A96B,#76D76D,#C8FF72)','잘 유지하고 있어요!']:b>=30?['linear-gradient(0deg,#E7A72F,#F6C94C,#FFE985)','지금 1분만 충전해 볼까요?']:b>10?['linear-gradient(0deg,#E9583C,#FF8A55,#FFBB82)','요즘 많이 지쳐 보여요. 조금 더 긴 충전을 추천해요.']:['#CE2C1E','마음이 무거워졌나요? 잠깐 쉬어가도 괜찮아요.'];
-    const paint=()=>{const [g,m]=band(st.bat);$('bpct').textContent=st.bat;$('bmsg').textContent=m;$('bfill').style.height=Math.max(st.bat,4)+'%';$('bfill').style.background=g;};
-    const step=n=>document.querySelectorAll('#dsteps li').forEach((li,i)=>li.classList.toggle('on',i<=n));
+    const paint=()=>{const [g,m]=band(st.bat);$('bpct').textContent=st.bat;$('bmsg').textContent=m;$('bfill').style.height=Math.max(st.bat,4)+'%';$('bfill').style.background=g;$('bsign').style.color=st.bat>=60?'#8BDB6B':st.bat>=30?'#F6C94C':st.bat>10?'#FF8A55':'#FF6B5E';};
+    const step=n=>document.querySelectorAll('#dsteps li:not(.sub)').forEach((li,i)=>li.classList.toggle('on',i<=n));
     const show=v=>{document.querySelectorAll('#scr .view').forEach(x=>x.classList.toggle('show',x.id===v));};
     const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2500);};
     const pick=(dur,s)=>{const k=dur+s;if(!st.picks[k]){const a=M[dur][s];st.picks[k]=a[Math.floor(Math.random()*a.length)];}return st.picks[k];};
     const renderList=()=>{const L=$('mlist');if(!st.dur){L.innerHTML='';$('mhint').style.display='';return;}$('mhint').style.display='none';
-      L.innerHTML=SENSE.map(s=>{const m=pick(st.dur,s);const key=st.dur+s+m[0];return `<button type="button" class="mc2${st.done.has(key)?' done':''}" data-s="${s}"><img src="${img[CH[s]]||''}" alt=""><span><span class="ms">${s} · ${st.dur}분</span><br><span class="mt">${m[0]}</span></span></button>`;}).join('');};
-    document.querySelectorAll('.tired button').forEach(b=>b.addEventListener('click',()=>{st.bat=Math.max(0,Math.min(100,st.bat+(+b.dataset.t)));paint();toast('회복 배터리에 반영했어요');}));
+      const DL={1:'1분',3:'3분',10:'10분',30:'30분+'};L.innerHTML=SENSE.map(s=>{const m=pick(st.dur,s);const key=st.dur+s+m[0];return `<button type="button" class="mc2${st.done.has(key)?' done':''}" data-s="${s}"><span class="ib"><img src="${img[CH[s]]||''}" alt=""></span><span class="tx"><span class="ms">${s}</span><span class="mt">${m[0]}</span><span class="md">${DL[st.dur]}</span></span></button>`;}).join('');};
+    document.querySelectorAll('.tired button').forEach(b=>b.addEventListener('click',()=>{st.bat=Math.max(0,Math.min(100,st.bat+(+b.dataset.t)));paint();document.querySelectorAll('.tired button').forEach(x=>x.disabled=true);toast('회복 배터리에 반영했어요');}));
     document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{st.dur=+b.dataset.d;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));renderList();step(1);}));
     $('mlist').addEventListener('click',e=>{const c=e.target.closest('.mc2');if(!c)return;const s=c.dataset.s,m=pick(st.dur,s),key=st.dur+s+m[0];
       if(st.done.has(key)){toast('이미 완료한 미션이에요');return;}
-      st.cur={s,m,key,dur:st.dur};$('msense').textContent=s;$('mdur').textContent=st.dur+'분';$('mtitle').textContent=m[0];$('mdesc').textContent=m[1];resetTimer();show('v-mission');step(1);});
+      st.cur={s,m,key,dur:st.dur};$('msense').textContent=s;$('mdur').textContent=({1:'1분',3:'3분',10:'10분',30:'30분+'})[st.dur];$('mtitle').textContent=m[0];$('mdesc').textContent=m[1];resetTimer();show('v-mission');step(1);});
     const TC=2*Math.PI*44; $('tf').style.strokeDasharray=TC;
     const resetTimer=()=>{clearInterval(st.timer);st.left=10;st.run=false;$('tt').textContent='00:10';$('tf').style.strokeDashoffset=0;$('tstart').textContent='시작하기';};
     $('tstart').addEventListener('click',()=>{if(st.run){clearInterval(st.timer);st.run=false;$('tstart').textContent='이어서 하기';return;}
@@ -813,13 +947,13 @@ footer ol{padding-left:18px;margin:10px 0 0;line-height:1.8}
       $('rbadge').innerHTML=neg?'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#89765D" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>':'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#89765D" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>';
       $('rk').textContent=neg?'오늘의 1분 기록':'오늘의 작은 성공';
       $('rh').textContent=neg?'고마워요!':'잘했어요!';
-      $('rp').textContent=`바쁜 하루 속에서도 나를 위한 ${st.cur.dur}분을 만들어냈어요. `+(neg?'오늘은 이 감각이 잘 맞지 않았나 봐요.':'이 작은 충전이 오늘을 조금 더 가볍게 해줄 거예요.');
+      $('rp').textContent=`바쁜 하루 속에서도 나를 위한 ${({1:'1분',3:'3분',10:'10분',30:'30분'})[st.cur.dur]}을 만들어냈어요. `+(neg?'오늘은 이 감각이 잘 맞지 않았나 봐요.':'이 작은 충전이 오늘을 조금 더 가볍게 해줄 거예요.');
       $('rd').textContent=(v>0?'+':'')+v+'%';
       show('v-res');step(4);paint();
       if(!neg&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const cf=$('conf');cf.innerHTML='';const cols=['#C7B49B','#89765D','#76D76D','#F6C94C','#E0D5C5'];for(let i=0;i<26;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%5];p.style.animationDelay=(Math.random()*.4)+'s';cf.appendChild(p);}setTimeout(()=>cf.innerHTML='',2200);}
     });
     $('rback').addEventListener('click',()=>{renderList();show('v-home');step(1);});
-    $('rreset').addEventListener('click',()=>{st.bat=60;st.dur=null;st.picks={};st.done.clear();document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));renderList();paint();show('v-home');step(0);});
+    $('rreset').addEventListener('click',()=>{st.bat=60;st.dur=null;document.querySelectorAll('.tired button').forEach(x=>x.disabled=false);st.picks={};st.done.clear();document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));renderList();paint();show('v-home');step(0);});
     paint();
   }
   }
@@ -827,6 +961,11 @@ footer ol{padding-left:18px;margin:10px 0 0;line-height:1.8}
   const onS=()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';};
   addEventListener('scroll',onS,{passive:true});onS();
 }
+</script>
+<script>
+(function(){var t=[].slice.call(document.querySelectorAll('.utnav [role=tab]'));if(!t.length)return;
+function go(b){t.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}
+t.forEach(function(b,i){b.addEventListener('click',function(){go(b)});b.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(k){var n=t[(i+k+t.length)%t.length];n.focus();go(n);}});});})();
 </script>
 </body>
 </html>
