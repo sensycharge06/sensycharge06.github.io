@@ -6,6 +6,7 @@ import { createPressCounter } from './press-counter.js';
 import { playPress, playRelease, playPreview, setSoundEnabled, setSound } from './sound.js';
 import { loadFlag, saveFlag } from './settings.js';
 import { guardDoubleTapZoom } from './double-tap-guard.js';
+import { track } from './analytics.js';
 
 const $ = (id) => document.getElementById(id);
 const laptop = $('laptop');
@@ -27,6 +28,9 @@ document.querySelectorAll('[data-copy]').forEach((el) => {
   if (text != null) el.textContent = text;
 });
 $('appLink').href = APP_URL;
+$('appLink').addEventListener('click', () => {
+  track('viral_link_click', { mode, count: counters[mode].get() }); // 집계 (js/analytics.js)
+});
 
 /* ---------- 상태 ---------- */
 let mode = 'laptop';
@@ -38,10 +42,15 @@ const counters = { laptop: createPressCounter(), enter: createPressCounter() };
 window.getPressCount = (m) => counters[m || mode].get(); // 브라우저 콘솔에서 확인용
 
 // 연결 영역: 지금 보고 있는 모드의 횟수 기준
+const linkShown = { laptop: false, enter: false }; // 집계: 모드마다 처음 나타날 때 1번만 (js/analytics.js)
 function updateCta() {
   const on = counters[mode].get() >= LINK_AT;
   cta.classList.toggle('is-on', on);
   cta.setAttribute('aria-hidden', String(!on));
+  if (on && !linkShown[mode]) {
+    linkShown[mode] = true;
+    track('viral_link_shown', { mode, count: counters[mode].get() });
+  }
 }
 
 for (const m of ['laptop', 'enter']) {
