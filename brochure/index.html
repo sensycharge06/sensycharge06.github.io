@@ -951,7 +951,7 @@ footer ol{padding-left:18px;margin:10px 0 0;line-height:1.8}
     });
     $('rback').addEventListener('click',()=>{renderList();show('v-home');step(1);});
     // 서비스 링크가 생기면 SERVICE_URL에 주소만 넣으면 두 버튼 모두 새 탭으로 연결됨
-    const SERVICE_URL='';
+    const SERVICE_URL='https://pm8-final-team-6.vercel.app';
     document.querySelectorAll('[data-service-link]').forEach(b=>b.addEventListener('click',()=>{if(SERVICE_URL)window.open(SERVICE_URL,'_blank','noopener');}));
     paint();
   }
