@@ -65,6 +65,9 @@ nav.top .links a:hover{color:var(--text)}
 .hero .def{font-size:18px;color:var(--muted);margin:0 0 30px;max-width:540px}
 .kw{display:flex;flex-wrap:wrap;gap:8px}
 .kw span{font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--acc-d)}
+.kwgo{font:inherit;font-size:14px;font-weight:700;margin-top:10px;padding:10px 18px;border-radius:999px;border:1px solid var(--acc-d);background:var(--acc-d);color:#fff;cursor:pointer;transition:transform .2s}
+.kwgo:hover{transform:translateY(-2px)}
+.kwgo:focus-visible{outline:2px solid var(--acc-d);outline-offset:3px}
 .stage{position:relative;aspect-ratio:1/1;max-width:500px;justify-self:center;width:100%}
 .stage .halo{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 50% 45%,#F7F0E4 0%,#EEE3D2 62%,rgba(238,227,210,0) 72%)}
 .stage .char{position:absolute;left:50%;top:48%;width:64%;transform:translate(-50%,-50%);animation:float 5s ease-in-out infinite}
@@ -89,6 +92,7 @@ nav.top .links a:hover{color:var(--text)}
     <h1>지쳐도 버티는 일상에서,<br><em>스스로 충전하는</em> 일상으로</h1>
     <p class="def">지치기 시작한 2030 직장인이 근무 중 짧은 틈에도 스스로 회복 행동을 시작하고, 자신에게 맞는 회복 방식을 발견하도록 돕는 오감 기반 B2C 일상 회복 서비스.</p>
     <div class="kw"><span>#2030 직장인</span><span>#1·3분 오감 미션</span><span>#회복 배터리</span><span>#나에게 맞는 감각</span></div>
+    <button type="button" class="kwgo" data-service-link>#SENSYCHARGE 써보기 <span aria-hidden="true">↗</span></button>
   </div>
   <div class="stage rv d2" aria-hidden="true">
     <div class="halo"></div>
@@ -950,7 +954,7 @@ footer ol{padding-left:18px;margin:10px 0 0;line-height:1.8}
       if(!neg&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const cf=$('conf');cf.innerHTML='';const cols=['#C7B49B','#89765D','#76D76D','#F6C94C','#E0D5C5'];for(let i=0;i<26;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%5];p.style.animationDelay=(Math.random()*.4)+'s';cf.appendChild(p);}setTimeout(()=>cf.innerHTML='',2200);}
     });
     $('rback').addEventListener('click',()=>{renderList();show('v-home');step(1);});
-    // 서비스 링크가 생기면 SERVICE_URL에 주소만 넣으면 두 버튼 모두 새 탭으로 연결됨
+    // 서비스 링크가 생기면 SERVICE_URL에 주소만 넣으면 모든 서비스 버튼이 새 탭으로 연결됨
     const SERVICE_URL='https://pm8-final-team-6.vercel.app';
     document.querySelectorAll('[data-service-link]').forEach(b=>b.addEventListener('click',()=>{if(SERVICE_URL)window.open(SERVICE_URL,'_blank','noopener');}));
     paint();
